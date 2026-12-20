@@ -10,6 +10,7 @@ A clean, class-based notebook for running, testing and comparing diffusion model
 ![Diffusion](https://img.shields.io/badge/Models-Diffusion-6D28D9)
 ![Quantised](https://img.shields.io/badge/Format-GGUF%20%7C%20safetensors-0EA5E9)
 ![macOS](https://img.shields.io/badge/Platform-Apple%20Silicon-000000?logo=apple&logoColor=white)
+![UEL](https://img.shields.io/badge/University-East%20London-B91C1C)
 
 </div>
 
@@ -21,30 +22,19 @@ I am covering diffusion models in this project: how to load them, run them, tune
 
 Video generation is the first area working end to end. I am extending the same pipeline to the other diffusion model families.
 
-## What I am covering
-
-| Area                          | Status      |
-| ----------------------------- | ----------- |
-| Text-to-video                 | Working     |
-| Distilled and LoRA sampling   | Working     |
-| Image-to-video                | In progress |
-| Text-to-image                 | In progress |
-| Image-to-image and inpainting | Planned     |
-| Other diffusion modalities    | Planned     |
-
 ## Technology
 
-| Layer                | Technology                          | Role                                                              |
-| -------------------- | ----------------------------------- | ----------------------------------------------------------------- |
-| Interface            | Jupyter Lab                         | Interactive notebook where every step is a cell                   |
-| Language             | Python, dataclasses, classes        | Small single-purpose classes with validated settings              |
-| Inference backend    | ComfyUI, driven through its HTTP API | Runs the diffusion graph; the notebook sends it a workflow         |
-| Model formats        | GGUF and safetensors                | Quantised files for laptop memory limits, standard files for other parts |
-| Fast sampling        | Distilled LoRA                      | Few sampling steps with guidance disabled, much cheaper per video |
-| Text understanding   | Text encoder                        | Turns the prompt into conditioning for the diffusion model        |
-| Decoding             | VAE                                 | Converts the generated latent into video frames                   |
-| Media handling       | Pillow, ffmpeg                      | Reads animated output and exports MP4 and GIF                     |
-| Hardware acceleration | Apple Metal (MPS) with CPU fallback | Uses the Apple GPU where operations are supported                 |
+| Layer                 | Technology                           | Role                                                                     |
+| --------------------- | ------------------------------------ | ------------------------------------------------------------------------ |
+| Interface             | Jupyter Lab                          | Interactive notebook where every step is a cell                          |
+| Language              | Python, dataclasses, classes         | Small single-purpose classes with validated settings                     |
+| Inference backend     | ComfyUI, driven through its HTTP API | Runs the diffusion graph; the notebook sends it a workflow               |
+| Model formats         | GGUF and safetensors                 | Quantised files for laptop memory limits, standard files for other parts |
+| Fast sampling         | Distilled LoRA                       | Few sampling steps with guidance disabled, much cheaper per video        |
+| Text understanding    | Text encoder                         | Turns the prompt into conditioning for the diffusion model               |
+| Decoding              | VAE                                  | Converts the generated latent into video frames                          |
+| Media handling        | Pillow, ffmpeg                       | Reads animated output and exports MP4 and GIF                            |
+| Hardware acceleration | Apple Metal (MPS) with CPU fallback  | Uses the Apple GPU where operations are supported                        |
 
 ## Pipeline
 
@@ -123,3 +113,10 @@ Duration in seconds is `frames / fps`. Longer clips cost much more time and memo
 ## Credits
 
 Thanks to the ComfyUI community and to the authors of the diffusion models, LoRAs and tools this project builds on.
+
+## Author
+
+**Hemant Thapa**
+Student ID: 4084551
+Email: u4084551@uel.ac.uk
+University of East London
